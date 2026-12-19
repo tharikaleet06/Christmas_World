@@ -1,0 +1,117 @@
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes auroraShift {
+  0% { transform: translateX(-8%) skewX(-12deg) scaleY(1); opacity: 0.36; }
+  50% { transform: translateX(8%) skewX(-6deg) scaleY(1.12); opacity: 0.62; }
+  100% { transform: translateX(-8%) skewX(-12deg) scaleY(1); opacity: 0.36; }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-22deg);
+    opacity: 0;
+  }
+  4% { opacity: 1; }
+  18% {
+    transform: translate3d(480px, 190px, 0) rotate(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(480px, 190px, 0) rotate(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sleighFly {
+  0% {
+    transform: translate3d(-240px, 24px, 0) scale(0.88);
+    opacity: 0;
+  }
+  8% { opacity: 0.92; }
+  45% {
+    transform: translate3d(46vw, -22px, 0) scale(1);
+    opacity: 0.95;
+  }
+  88% { opacity: 0.9; }
+  100% {
+    transform: translate3d(calc(100vw + 260px), 10px, 0) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(245, 197, 66, 0.36), 0 0 60px rgba(245, 197, 66, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(245, 197, 66, 0.65), 0 0 90px rgba(245, 197, 66, 0.28);
+  }
+}
+
+@keyframes giftWobble {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg) translateY(-3px); }
+  40% { transform: rotate(4deg) translateY(-5px); }
+  60% { transform: rotate(-2.5deg) translateY(-2px); }
+  80% { transform: rotate(2.5deg); }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes moonHalo {
+  0%, 100% { transform: scale(1); opacity: 0.52; }
+  50% { transform: scale(1.08); opacity: 0.72; }
+}
+
+@keyframes confettiDrop {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--cx), var(--cy)) rotate(var(--rot)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.anim-float {
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+.anim-gold-pulse {
+  animation: goldPulse 3.2s ease-in-out infinite;
+}
+
+.anim-wobble {
+  animation: giftWobble 0.65s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-track,
+  .shooting-star,
+  .aurora-band {
+    animation: none !important;
+  }
+}

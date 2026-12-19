@@ -1,0 +1,485 @@
+/* ===== A CHRISTMAS WISH — Fairytale Storybook Styles ===== */
+:root {
+  --font-hand: 'Caveat', cursive;
+}
+
+.wish-app {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #173468 0%, #091834 52%, #040b18 100%);
+  color: #fff9ee;
+}
+
+/* Top Subtle Story Ribbon (Countdown + Progress + Santa Whisper) */
+.story-topbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(94vw, 980px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(7, 17, 38, 0.62);
+  border: 1px solid rgba(245, 197, 66, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.story-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffe38a;
+  white-space: nowrap;
+}
+
+.story-countdown-pill {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff7e4;
+  white-space: nowrap;
+}
+
+.story-step-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.story-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: all 0.25s ease;
+}
+
+.story-dot.active {
+  width: 22px;
+  border-radius: 99px;
+  background: #f5c542;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.7);
+}
+
+.story-dot.done {
+  background: #34d399;
+}
+
+.santa-whisper-bubble {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(120, 24, 34, 0.86);
+  border: 1px solid rgba(255, 224, 138, 0.48);
+  color: #fff5d6;
+  font-family: var(--font-hand);
+  font-size: 1.28rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .story-countdown-pill {
+    display: none;
+  }
+  .santa-whisper-bubble {
+    font-size: 1.05rem;
+    white-space: normal;
+    text-align: center;
+    max-width: 90vw;
+  }
+}
+
+/* Secret Gift Corner Button */
+.secret-gifts-fab {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c82333, #8f1622);
+  border: 1.5px solid rgba(245, 197, 66, 0.65);
+  color: #fff7e4;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 197, 66, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.secret-gifts-fab:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* ===== Stage 1: Welcome Screen ===== */
+.fairy-welcome {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5.5rem 1.25rem 3rem;
+  overflow: hidden;
+}
+
+.fairy-welcome-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.fairy-welcome-overlay {
+  position: relative;
+  z-index: 5;
+  max-width: 780px;
+  padding: 1.5rem 1rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
+}
+
+.fairy-welcome-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe69a 52%, #d4961e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.7));
+}
+
+.fairy-welcome-sub {
+  margin: 1rem auto 2.2rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.28rem, 2.7vw, 1.78rem);
+  color: #f3f7ff;
+  max-width: 600px;
+}
+
+/* ===== Stage 2: Decorate Your Christmas Tree ===== */
+.fairy-stage {
+  position: relative;
+  z-index: 8;
+  min-height: 100vh;
+  width: min(96vw, 1180px);
+  margin: 0 auto;
+  padding: 88px 0.75rem 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fairy-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.9rem);
+  text-align: center;
+  background: linear-gradient(180deg, #fffdf4 0%, #ffe38a 58%, #d2941c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.35rem;
+}
+
+.fairy-subheading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 2vw, 1.4rem);
+  color: #e4eefc;
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.tree-studio-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.tree-stage-spotlight {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  border-radius: 36px;
+  background: radial-gradient(circle at 50% 48%, var(--tree-glow, rgba(255, 200, 110, 0.16)) 0%, rgba(7, 17, 38, 0.38) 65%, transparent 100%);
+  user-select: none;
+}
+
+.interactive-tree-canvas {
+  position: relative;
+  width: min(92%, 440px);
+  aspect-ratio: 440 / 520;
+  cursor: pointer;
+}
+
+.placed-ornament {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+.placed-ornament:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.placed-bauble {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset -4px -5px 8px rgba(0, 0, 0, 0.35), inset 4px 4px 7px rgba(255, 255, 255, 0.55);
+}
+
+.tree-tray-panel {
+  padding: 1.45rem;
+  border-radius: 28px;
+  background: rgba(10, 22, 48, 0.62);
+  border: 1px solid rgba(245, 197, 66, 0.3);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ornament-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.ornament-pick {
+  padding: 0.55rem 0.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.68rem;
+  color: #e4eefc;
+  cursor: grab;
+  transition: all 0.18s ease;
+}
+
+.ornament-pick.active {
+  background: rgba(245, 197, 66, 0.22);
+  border-color: #f5c542;
+  color: #ffe38a;
+  transform: scale(1.05);
+}
+
+.tree-sparkle-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffe79e;
+  box-shadow: 0 0 12px #ffe79e;
+  pointer-events: none;
+  z-index: 12;
+  animation: sparkleBurst 0.85s ease-out forwards;
+}
+
+@media (max-width: 880px) {
+  .tree-studio-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Stage 3: Cozy Post Office & Handwritten Stationery ===== */
+.post-office-scene {
+  position: relative;
+  width: min(96vw, 960px);
+  border-radius: 32px;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  background:
+    radial-gradient(circle at 12% 85%, rgba(255, 140, 45, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(160, 210, 255, 0.18) 0%, transparent 42%),
+    linear-gradient(155deg, rgba(48, 26, 18, 0.88) 0%, rgba(28, 16, 16, 0.92) 100%);
+  border: 2px solid rgba(245, 197, 66, 0.42);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), inset 0 0 60px rgba(255, 160, 60, 0.12);
+}
+
+.cozy-decor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(245, 197, 66, 0.3);
+}
+
+.stationery-paper {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 35px,
+      rgba(165, 118, 62, 0.15) 36px
+    ),
+    linear-gradient(165deg, #fffaf0 0%, #f6e7c6 55%, #ebd29d 100%);
+  color: #3a2310;
+  border-radius: 18px;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 2px solid #d4a446;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 0 36px rgba(175, 120, 45, 0.16);
+}
+
+.stationery-greeting {
+  font-family: var(--font-hand);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #9e1b29;
+  margin-bottom: 0.35rem;
+}
+
+.stationery-input,
+.stationery-textarea {
+  width: 100%;
+  background: rgba(255, 253, 245, 0.62);
+  border: 1.5px solid rgba(158, 92, 34, 0.25);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: #2f1a08;
+  outline: none;
+}
+
+.stationery-textarea {
+  min-height: 145px;
+  line-height: 36px;
+  resize: vertical;
+  background: transparent;
+}
+
+.stationery-input:focus,
+.stationery-textarea:focus {
+  border-color: #b91c2c;
+}
+
+.gift-cat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.gift-cat-pill {
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(150, 92, 36, 0.32);
+  background: rgba(255, 250, 236, 0.78);
+  color: #5c3314;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.gift-cat-pill.active {
+  background: #b91c2c;
+  color: #fff6dc;
+  border-color: #f5c542;
+}
+
+/* ===== Stage 4-6: Animated Story Theater (Delivery / Santa Office / Flight) ===== */
+.story-theater {
+  position: relative;
+  width: min(96vw, 980px);
+  min-height: 490px;
+  border-radius: 34px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 197, 66, 0.4);
+  background: radial-gradient(circle at 50% 45%, rgba(36, 62, 118, 0.68) 0%, rgba(8, 17, 38, 0.92) 78%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+
+.santa-dialogue-card {
+  max-width: 640px;
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.6rem;
+  border-radius: 22px;
+  background: rgba(255, 248, 230, 0.94);
+  color: #2f1a0a;
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  line-height: 1.3;
+  border: 2px solid #f5c542;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hearth-glow {
+  position: absolute;
+  bottom: -40px;
+  width: 360px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 150, 45, 0.48), transparent 70%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.gift-tag-label {
+  margin-top: 0.75rem;
+  display: inline-block;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff5d6, #f5d996);
+  color: #6b141f;
+  font-family: var(--font-hand);
+  font-size: 1.65rem;
+  font-weight: 700;
+  border: 2px solid #b91c2c;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.flight-3d-frame {
+  width: 100%;
+  height: 360px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 197, 66, 0.35);
+}

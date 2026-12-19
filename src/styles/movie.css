@@ -1,0 +1,255 @@
+/* ===== SANTA'S ENCHANTED CHRISTMAS WORLD — Clean Unobstructed Movie UI ===== */
+.movie-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #040a1a;
+  color: #fff9f0;
+}
+
+.movie-canvas-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.movie-hud-top {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.movie-hud-top > * {
+  pointer-events: auto;
+}
+
+.movie-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(6, 14, 34, 0.72);
+  border: 1px solid rgba(245, 217, 150, 0.38);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: #ffe8a8;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Slim side decoration rail — keeps the CENTER house & tree 100% CLEAR! */
+.movie-side-rail {
+  position: fixed;
+  left: 14px;
+  top: 66px;
+  z-index: 44;
+  max-height: calc(100vh - 178px);
+  overflow-y: auto;
+  width: 162px;
+  padding: 0.55rem;
+  border-radius: 18px;
+  background: rgba(7, 15, 36, 0.76);
+  border: 1px solid rgba(245, 217, 150, 0.34);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.movie-side-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fde68a;
+  padding: 0.1rem 0.35rem;
+}
+
+.movie-side-chip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.58rem;
+  border-radius: 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e4eefc;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.movie-side-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.movie-side-chip.active {
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.92), rgba(249, 168, 212, 0.9));
+  color: #241126;
+  border-color: #fff4d4;
+}
+
+/* Right slim house selector rail */
+.movie-side-rail.right {
+  left: auto;
+  right: 14px;
+  width: 168px;
+}
+
+/* Compact bottom movie caption strip (NEVER covers the house or tree!) */
+.movie-dialogue-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 45;
+  width: min(94vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.movie-dialogue-dock > * {
+  pointer-events: auto;
+}
+
+.movie-speech-bubble {
+  width: 100%;
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(9, 18, 42, 0.8);
+  border: 1px solid rgba(245, 217, 150, 0.44);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.movie-santa-avatar {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe8a8, #c82333);
+  border: 1.5px solid #ffe38a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.movie-speech-text {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  line-height: 1.28;
+  color: #fffaf0;
+}
+
+.movie-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.movie-choice-row .btn-magic,
+.movie-choice-row .btn-festive,
+.movie-choice-row .btn-ghost {
+  padding: 0.58rem 1.15rem;
+  font-size: 0.84rem;
+}
+
+.movie-toolstrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.36rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 18px;
+  background: rgba(7, 15, 36, 0.78);
+  border: 1px solid rgba(245, 217, 150, 0.32);
+  backdrop-filter: blur(14px);
+  max-width: 94vw;
+}
+
+.movie-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #e4eefc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.movie-chip.active {
+  background: linear-gradient(135deg, #fde68a, #f9a8d4);
+  color: #241126;
+  border-color: #fff4d4;
+}
+
+/* Fullscreen overlay for Bakery & Mailbox (cleanly hides bottom dock behind it) */
+.movie-float-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  padding: 64px 14px 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(6, 14, 34, 0.65), rgba(4, 10, 26, 0.86));
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive mobile adjustment: compact horizontal strip at top instead of wide rails */
+@media (max-width: 780px) {
+  .movie-side-rail {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: 58px;
+    bottom: auto;
+    width: auto;
+    max-height: none;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.38rem;
+  }
+  .movie-side-rail.right {
+    top: 104px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .movie-side-title {
+    display: none;
+  }
+  .movie-side-chip {
+    width: auto;
+    white-space: nowrap;
+  }
+  .movie-speech-bubble {
+    border-radius: 20px;
+    padding: 0.55rem 0.78rem;
+  }
+}
