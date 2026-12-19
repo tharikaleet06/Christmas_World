@@ -1,27 +1,25 @@
 # Santa’s Enchanted Christmas World 🎅✨
 
-**One magical world. Many personal Christmas stories. Every mailbox private.**
+An interactive, continuous **3D Christmas Wonderland movie experience** built with **React, Vite, Three.js, React Three Fiber, Drei, Framer Motion, and GSAP**.
 
-An interactive, continuous **3D Christmas movie experience** paired with a **real multi-user Java 17+ / Spring Boot / Spring Security (JWT + BCrypt) / MySQL** backend so every user can create their own account, save their personal wishes to Santa, share their unique public link (`/christmas/{slug}`) with friends, and read letters inside their own **strictly private mailbox** across any laptop or phone.
+A forgotten, dark Christmas village waits for someone to bring its spirit back. Join Santa on his reindeer sleigh, restore the cottages one by one, light up the giant Christmas tree, play in the snow, pick magical gifts for every woodland resident, watch the grand plum cake presentation, and celebrate the Merry Christmas finale beneath the Northern Lights and fireworks!
 
 ---
 
-## Key Features & Fixes
+## Key Features
 
-- **Stable Z-Fighting-Free 3D World** ([EnchantedWorldCanvas.jsx](src/movie/EnchantedWorldCanvas.jsx)):
-  - Unified continuous procedural vertex-colored **snow-covered mountain range** (zero overlapping cones or flickering caps!).
-  - Non-overlapping raised cottage roof snow caps, raised frozen lake bank, tuned camera clipping planes (`near: 0.5, far: 160`), separated aurora layers, and local-space raycast ornament placement on the giant 3D tree.
-- **Magical Village Gift-Delivery Adventure** ([storyScript.js](src/movie/storyScript.js)):
-  - Lively animated village inhabitants (*Rabbit Family, Little Fox with Red Scarf, Penguin Friends, Bear Family, Bakery Mouse, Forest Deer Family*).
-  - Santa visits each cottage delivering enchanted treasures (*Wishing Star, Moonbeam Pendant, Snowflake Crystal, Eternal Flower, Fairy Dust Bottle, Pocket Galaxy Orb*) before returning to deliver your own special gift!
-- **Multi-User Accounts & Private Mailboxes** ([AccountMailboxSheet.jsx](src/wonderland/AccountMailboxSheet.jsx), [AuthController.java](backend/src/main/java/com/algomas/controller/AuthController.java), [PrivateMailboxController.java](backend/src/main/java/com/algomas/controller/PrivateMailboxController.java)):
-  - BCrypt password hashing (never plain text).
-  - Duplicate email protection (`409 Conflict`).
-  - Stateless **JWT auth** via `HttpOnly` cookie + `Bearer` token header for seamless cross-device sessions.
-  - Strict backend recipient ownership check on every read, mark-read, favourite, and delete operation.
-  - Write-only unique public sharing links (`/christmas/{slug}`) with QR code, Copy Link, and Native Web Share.
-  - Spam honeypot + per-IP rate limiting (5/min) on public letter submissions.
-  - Personal wishes saved strictly to each logged-in user's account (`POST /api/users/me/wishes`).
+- **Stable Z-Fighting-Free 3D World** ([`EnchantedWorldCanvas.jsx`](src/movie/EnchantedWorldCanvas.jsx)):
+  - Dual non-overlapping procedural vertex-colored **snow-covered mountain rings** with verified upward normals.
+  - Raised cottage roof snow caps, banked frozen lake, tuned camera clipping planes (`near: 0.5, far: 180`), separated aurora layers, and local-space raycast ornament placement on the giant 3D tree.
+- **Continuous Interactive Christmas Story** ([`storyScript.js`](src/movie/storyScript.js), [`WoodlandCharacters.jsx`](src/movie/WoodlandCharacters.jsx)):
+  - **Forgotten Village Opening:** Slow cinematic sweep over dark cottages and cloudy skies as Santa arrives in his reindeer sleigh.
+  - **Magical Christmas Atlas** ([`AdventureAtlas.jsx`](src/movie/AdventureAtlas.jsx)): Illustrated storybook map with glowing trails and quick chapter jumps.
+  - **11 Physical Cottage Decorations:** Lights, Wreath, Garland, Star, Candy Canes, Bells, Ribbons & Bows, Snowflakes, Lanterns, Window Decor, and Little Tree — plus a one-click **Decorate All (11/11)** option.
+  - **Giant Christmas Tree & Climax:** Hang ornaments, place the shining top star, and light up the entire village square with fireworks, Northern Lights, and dancing elves.
+  - **Snow Playground:** Build a dancing snowman, make snow angels, launch snowballs, and slide down the snowy hill.
+  - **Santa's Gift Workshop & Aerial Gift Delivery:** Pick from 14 enchanted gifts, take off in the sleigh, and deliver presents to all 6 woodland residents (*Rabbit Family, Little Fox, Penguin Friends, Bear Family, Baker Mouse, Forest Deer Family*).
+  - **Cosy Plum Cake Surprise** ([`PlumCakeBakeryScene.jsx`](src/movie/PlumCakeBakeryScene.jsx)): Warm fireplace room presenting a freshly frosted Christmas plum cake with a close-up view toggle.
+  - **Grand Merry Christmas Finale & Full Replay:** Dancing elves, celebrating woodland creatures, continuous fireworks, golden snowfall, rotating wishes, and a full **Replay Story** reset.
 
 ---
 
@@ -32,44 +30,16 @@ An interactive, continuous **3D Christmas movie experience** paired with a **rea
 npm install
 npm run dev
 ```
-Open **`http://127.0.0.1:5173/`**. (Vite automatically proxies `/api/*` → `http://127.0.0.1:8080`.)
+Open **`http://127.0.0.1:5173/`**.
 
-### 2. Backend (Spring Boot + MySQL)
+### 2. Production Build
 ```bash
-# 1. Create MySQL schema
-mysql -u root -p < backend/src/main/resources/schema.sql
+npm run build
+```
 
-# 2. Set environment variables
-export DB_URL="jdbc:mysql://localhost:3306/christmas_world?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
-export DB_USERNAME="root"
-export DB_PASSWORD="your_mysql_password"
-export JWT_SECRET="replace-with-at-least-32-random-secret-bytes"
-export CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
-
-# 3. Run API server on port 8080
+### 3. Optional Backend API (Spring Boot)
+```bash
 cd backend
 mvn spring-boot:run
 ```
-
----
-
-## Production Deployment Guide (Works When Your Laptop Is Off!)
-
-1. **Managed MySQL Database** (e.g., Railway MySQL, PlanetScale, Aiven, or RDS):
-   - Create a database named `christmas_world` and run `backend/src/main/resources/schema.sql`.
-2. **Deploy Spring Boot Backend** (e.g., Railway, Render, or Fly.io with Java 17+):
-   - Build command: `mvn -f backend/pom.xml -DskipTests package`
-   - Start command: `java -jar backend/target/algomas-backend-2.0.0.jar`
-   - Set env vars:
-     - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DRIVER=com.mysql.cj.jdbc.Driver`
-     - `JWT_SECRET` (strong random 32+ character string)
-     - `COOKIE_SECURE=true` (required for HTTPS cookies!)
-     - `CORS_ORIGINS=https://your-frontend-domain.vercel.app`
-     - `GEMINI_API_KEY` (optional, server-side only)
-3. **Deploy React/Vite Frontend** (e.g., Vercel or Netlify):
-   - Build command: `npm run build` / Output dir: `dist`
-   - Add SPA rewrite rule so `/christmas/:slug` resolves to `index.html`.
-   - Set env var: `VITE_API_BASE_URL=https://your-backend-domain.up.railway.app`
-   - See [`.env.example`](.env.example).
-
-> **Note:** No production hosting credentials are configured in this workspace, so the app is verified and built locally here. Deploy using the steps above to keep it online 24/7 over HTTPS across phones and computers.
+(The interactive 3D Christmas story runs completely on the frontend with no login or backend required.)
